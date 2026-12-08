@@ -1,0 +1,14 @@
+Команды запуска (PowerShell, OSPanel, MySQL 8)
+
+Путь к клиенту MySQL:
+C:\OSPanel\modules\database\MySQL-8.0-Win10\bin\mysql.exe
+
+Первичное создание отдельной базы и загрузка схемы с учебными данными:
+Get-Content -Raw -LiteralPath '.\ANDAR_Практическая_3_schema_seed.sql' | & 'C:\OSPanel\modules\database\MySQL-8.0-Win10\bin\mysql.exe' '--host=127.0.0.1' '--user=root' '--default-character-set=utf8mb4'
+
+Запуск проверок связей и просмотра вместимости:
+Get-Content -Raw -LiteralPath '.\ANDAR_Практическая_3_проверки.sql' | & 'C:\OSPanel\modules\database\MySQL-8.0-Win10\bin\mysql.exe' '--host=127.0.0.1' '--user=root' '--default-character-set=utf8mb4'
+
+Учебный скрипт создаёт базу andar_pr3_20261202. При повторном запуске для новой пустой учебной базы нужно скопировать SQL-файл и заменить andar_pr3_20261202 на новое имя в команде CREATE DATABASE и USE. Рабочую базу andar не выбирать и не удалять.
+
+Негативные команды тестирования приведены комментариями в ANDAR_Практическая_3_проверки.sql. Чтобы проверить ограничение, убрать комментарий только у одной команды и выполнить её отдельно. Ожидается отказ MySQL. После проверок нужно снова выполнить запросы подсчёта строк: тестовые неверные строки не должны добавиться.
